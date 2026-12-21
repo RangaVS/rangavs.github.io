@@ -22,14 +22,22 @@ document.addEventListener('click',e=>{if(!e.composedPath().includes(toggle)&&nav
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){menu(false);toggle.focus()}})
 document.addEventListener('focusin',e=>{if(!e.target.closest('header')&&nav.classList.contains('open'))menu(false)})
 const anchors=Array.from(nav.querySelectorAll('a')),sections=anchors.map(a=>document.querySelector(a.hash))
+let positions=[],navFrame=0,current=-1
 function indicate(){
+ navFrame=0
  let active=0
- sections.forEach((el,i)=>{if(el.getBoundingClientRect().top<Math.min(innerHeight*.33,180))active=i})
- anchors.forEach((a,i)=>{if(i===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
+ const line=scrollY+Math.min(innerHeight*.33,180)
+ positions.forEach((top,i)=>{if(top<line)active=i})
+ if(active===current)return
+ if(current>=0)anchors[current].removeAttribute('aria-current')
+ anchors[active].setAttribute('aria-current','location');current=active
 }
-addEventListener('scroll',indicate,{passive:true})
-addEventListener('resize',indicate)
-indicate()
+function scheduleNav(){if(!navFrame)navFrame=requestAnimationFrame(indicate)}
+function measureNav(){positions=sections.map(el=>el.getBoundingClientRect().top+scrollY);scheduleNav()}
+addEventListener('scroll',scheduleNav,{passive:true})
+addEventListener('resize',measureNav)
+new ResizeObserver(measureNav).observe(document.body)
+measureNav()
 document.querySelectorAll('[data-case]').forEach(b=>{
  const dialog=document.getElementById(b.dataset.case)
  b.onclick=()=>{dialog.showModal();dialog.scrollTop=0}

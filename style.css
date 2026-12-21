@@ -16,7 +16,7 @@ a:hover,summary:hover,button:hover{color:var(--blue)}
 .skip{position:fixed;z-index:101;top:-100px;left:1rem;padding:.6rem;background:#142239}
 .skip:focus{top:5px}
 .wrap{width:min(86%,1220px);margin-inline:auto}
-header{position:sticky;top:0;z-index:10;background:rgba(8,11,17,.94);backdrop-filter:blur(16px);border-bottom:1px solid #1d2530}
+header{position:sticky;top:0;z-index:10;background:#080b11;border-bottom:1px solid #1d2530}
 .header-in,nav,.controls,.btn,.location,.actions,.social,.social a,.read,summary,.contactrow,footer,.menu,.close{display:flex;align-items:center}
 .header-in{height:78px;justify-content:space-between}
 .logo{display:inline-block;font-size:1.87rem;font-weight:700;line-height:1;display:flex}
@@ -101,7 +101,7 @@ footer{justify-content:space-between;padding:30px 0;border-top:1px solid var(--r
 body:has(dialog[open]){overflow:hidden}
 dialog{position:fixed;max-width:min(92vw,670px);max-height:85dvh;border-radius:18px;padding:0;background:#0f1520;color:#fff;border:1px solid #364356;overscroll-behavior:contain}
 dialog[open]{animation:enter .24s both}
-dialog::backdrop{background:#010308bb;backdrop-filter:blur(8px)}
+dialog::backdrop{background:#010308ed}
 .sheet{padding:36px}
 .close{float:right;border:1px solid #38404f;padding:9px;border-radius:50%;margin:-8px -8px 0 12px}
 .sheet .meta{margin:0 0 18px}
@@ -253,13 +253,13 @@ details[open] p,details[open] dl{animation:enter .26s ease-out}
 
 .cover canvas{opacity:0;transition:opacity .35s;position:absolute;inset:0;width:100%;height:100%}
 .cover .painted{opacity:1}
-header:after{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:2px;transform:scaleX(var(--read,0));transform-origin:left;background:linear-gradient(90deg,#347aec,#80ceff);box-shadow:0 0 9px #4e98ff88}
+header:after{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:2px;transform:scaleX(var(--read,0));transform-origin:left;background:linear-gradient(90deg,#347aec,#80ceff);box-shadow:none}
 @keyframes trace{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 4px #102547,0 0 15px #3583ff8a}50%{box-shadow:0 0 0 7px #122c50,0 0 26px #3583ffcc}}
 @keyframes iconDraw{from{stroke-dashoffset:65}to{stroke-dashoffset:0}}
 @keyframes modalIn{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){
- #experience .current:after{animation:pulse 3.6s ease-in-out infinite}
+ #experience .current:after{animation:none}
  #experience .job.draw:before{animation:trace 1.12s cubic-bezier(.2,.7,.45,1) both}
  .practice>.draw,.job.draw>.jobhead,.job.draw>h4,.job.draw>p{animation:arrive .62s cubic-bezier(.18,.68,.2,1) both}
  .practice>.draw:nth-child(even){animation-delay:90ms}
@@ -279,3 +279,26 @@ header:after{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:2
 html.paused *,html.paused *:before,html.paused *:after{animation:none!important;transition:none!important}
 html.paused{scroll-behavior:auto}
 @media print{#experience .job{break-inside:auto}.practice{display:block}#experience h4{color:#204b77}.practice>div{break-inside:avoid}#experience .job:after,#experience .job:before{display:none}}
+
+/* The geographic illustration is cached; only small moving signals are redrawn. */
+.network-base{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;mask-image:radial-gradient(circle,black 66%,transparent 71%)}
+#network{position:relative;mask-image:none;visibility:hidden}
+.network-signals{position:absolute;inset:0;overflow:hidden;pointer-events:none;contain:layout paint}
+.signal{position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,#e6fbff 0 12%,#79ceff 16%,#2497ff77 35%,transparent 68%);opacity:0;will-change:transform,opacity}
+.network-pulse{position:absolute;width:19px;height:19px;margin:-9.5px 0 0 -9.5px;border:1px solid #82e9ff;border-radius:50%;animation:networkPulse 2.3s ease-out infinite}
+@keyframes networkPulse{from{transform:scale(.85);opacity:1}to{transform:scale(2.8);opacity:0}}
+.network-signals:not(.visible) *,html.scrolling .network-signals *,body:has(dialog[open]) .network-signals *{animation-play-state:paused!important}
+html.paused .network-signals{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.network-signals{visibility:hidden}}
+.cover::before{will-change:transform,opacity}
+@keyframes idleScan{0%,18%{transform:translateX(-110%);opacity:0}35%{opacity:1}76%,100%{transform:translateX(110%);opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+ .cover.in-view:not(:has(.painted))::before{animation:idleScan 7s ease-in-out infinite}
+ .cover.purple.in-view:not(:has(.painted))::before{animation-delay:2.5s}
+ html.scrolling .cover::before,html.scrolling #experience .current::after{animation-play-state:paused}
+}
+
+/* Keep input and scroll response smooth while preserving a restrained visual rhythm. */
+html.scrolling .arrive,html.scrolling .job.draw>*,html.scrolling .practice>.draw{animation:none!important}
+html.scrolling .job.draw::before,html.scrolling .practice>.draw h5 svg *{animation:none!important}
+html.scrolling .cover img,html.scrolling .cover::before{transition:none!important}
