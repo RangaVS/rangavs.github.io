@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranganathan V S | Cybersecurity Portfolio</title>
+<meta name="description" content="Ranganathan V S, Junior Technical Engineer at SkillsDA in Chennai. Web application security, malware research at IIT Madras and digital forensics practice.">
+<meta name="theme-color" content="#080b11">
+<link rel="preload" href="Inter_700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="main.js"></script>
+<script defer src="globe.js"></script>
+<script defer src="motion.js"></script>
+</head>
+<body id="overview">
+<a class="skip" href="#main">Skip to profile</a>
+<header><div class="wrap header-in">
+<a href="#overview" aria-label="VSR, Ranganathan V S home" class="logo"><svg width="76" height="27" viewBox="0 0 86 28" aria-hidden="true"><title>VSR</title><g fill="none" stroke="currentColor" stroke-linejoin="bevel" stroke-width="5.2" transform="translate(5,1) skewX(-10)"><path d="M2 1 12 24 22 1"/><path d="M45 3H31c-7 0-7 10 0 10h8c7 0 7 10 0 10H23"/><path d="M51 25V3h12c9 0 9 11 0 11h-6l12 10"/></g><circle fill="#6aa5ff" cx="78" cy="24" r="3.2"/></svg></a>
+<nav aria-label="Main" id="links">
+<a href="#overview" aria-current="location">Overview</a>
+<a href="#projects">Projects</a>
+<a href="#experience">Experience</a>
+<a href="#skills">Skills</a>
+<a href="#education">Education</a>
+<a href="#credentials">Certificates</a>
+</nav>
+<div class="controls"><a class="btn mini" href="#contact"><i data-icon="mail"></i>Contact</a>
+<button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i data-icon="menu"></i></button></div>
+</div></header>
+<main id="main">
+<section class="hero" aria-label="Profile">
+<div class="wrap hero-in">
+<div class="intro">
+<div class="location"><i data-icon="pin"></i>Chennai, India</div>
+<h1>Ranganathan V S</h1>
+<p class="role">Cybersecurity Engineer</p>
+<p class="bio">At <strong>SkillsDA</strong>, I test web applications and practise digital forensics in the lab. At <strong>IIT Madras</strong>, I built dashboards to help researchers study malware behaviour.</p>
+<div class="actions"><a class="btn primary" href="#projects"><i data-icon="projects"></i>View projects</a><a class="btn" href="Ranganathan-VS-Resume.pdf" download="Ranganathan-VS-Resume.pdf"><i data-icon="download"></i><span><span class="downloadverb">Download </span>résumé</span></a></div>
+<div class="social"><a href="https://www.linkedin.com/in/ranganathan-vs-34639b300/" target="_blank" rel="noopener noreferrer"><i data-icon="linkedin"></i>LinkedIn</a><a href="https://github.com/RangaVS/Dass" target="_blank" rel="noopener noreferrer" aria-label="GitHub, DASS repository"><i data-icon="github"></i>GitHub</a><a href="mailto:ranganathan.vs.2005@gmail.com"><i data-icon="mail"></i>Email</a></div>
+</div>
+<div class="art">
+<canvas id="network" aria-hidden="true" width="1200" height="1200"></canvas>
+<button id="motion" type="button" title="Pause animations" aria-label="Pause animations"><i data-icon="pause"></i></button>
+</div>
+</div></section>
+<section id="projects" class="wrap block work">
+<h2>Selected projects</h2>
+<div class="pair">
+<article><div class="cover"><img src="omr.webp" width="1200" height="480" alt=""><span aria-hidden="true">OMR</span></div>
+<div class="meta">IIT Madras <em>·</em> Research internship <em>·</em> 2025</div>
+<h3>Open Malware Research</h3>
+<p>I built a searchable record of computer and network activity. Researchers could compare changes to files and processes with network connections during a malware run.</p>
+<button class="read" aria-label="View case study on Open Malware Research" data-case="omr" aria-haspopup="dialog">View case study<i data-icon="plus"></i></button>
+</article>
+<article><div class="cover purple"><img src="dass.webp" width="1200" height="480" alt=""><span aria-hidden="true">DASS</span></div>
+<div class="meta">Final-year engineering project <em>·</em> 2026</div>
+<h3>Dynamic Attack Surface Shifter</h3>
+<p>I built a prototype that changes exposed ports and API endpoints, detects signs of scanning and records activity on decoy services. A dashboard shows each change alongside the events.</p>
+<button class="read" aria-label="View case study on DASS" data-case="dass" aria-haspopup="dialog">View case study<i data-icon="plus"></i></button>
+</article>
+</div></section>
+<section id="experience" class="wrap block">
+<h2>Experience</h2>
+<article class="job current">
+<div class="jobhead"><h3>SkillsDA</h3><div class="date">Aug 2026 – Present</div></div>
+<h4>Junior Technical Engineer (Trainee)</h4>
+<div class="practice">
+<div><h5><i data-icon="app"></i>Web application security</h5>
+<p>I used Burp Suite to trace login requests and redirects. I also tested how the registration form handled invalid input and missing fields.</p></div>
+<div><h5><i data-icon="drive"></i>Digital forensics lab</h5>
+<p>I inspected disk imaging equipment and reviewed how examiners verified drive copies in earlier cases by comparing hashes before and after imaging.</p></div>
+</div>
+</article>
+<article class="job"><div class="jobhead"><h3>IIT Madras</h3><div class="date">Jun – Sep 2025</div></div>
+<h4>Cybersecurity Research Intern</h4>
+<p>At the Centre for Cybersecurity, Trust and Reliability (CyStar), I built a log pipeline for the Open Malware Research project under Prof. Chester Rebeiro. I used Python to process Windows and Linux events and built Kibana dashboards so researchers could compare process activity with network traffic.</p></article>
+<article class="job"><div class="jobhead"><h3>NIELIT</h3><div class="date">Oct 2024</div></div>
+<h4>Cybersecurity Intern</h4><p>At the National Institute of Electronics and Information Technology, I completed on-site lab exercises in network security, vulnerability assessment and ethical hacking.</p></article>
+</section>
+<section id="skills" class="wrap block">
+<h2>Technical skills</h2>
+<div class="skills">
+<div><h3>Applied skills</h3>
+<dl>
+<dt>Application security</dt><dd>HTTP request analysis with Burp Suite, login flow testing and form validation checks.</dd>
+<dt>Malware analysis and monitoring</dt><dd>Wireshark, Process Monitor and RegShot for analysis. Logstash, Elasticsearch and Kibana for monitoring.</dd>
+<dt>Programming and infrastructure</dt><dd>Python, Flask, SQLite, Linux, Docker, VMware and VirtualBox.</dd>
+</dl>
+<details><summary>Additional foundations<i data-icon="plus"></i></summary><p>TCP/IP, DNS, DHCP, VPNs, firewalls, C, C++ and Java. I have introductory experience with Nmap, Nessus and Metasploit.</p></details></div>
+<div><h3>Current practice</h3>
+<dl>
+<dt>Digital forensics and live response</dt><dd>I’m learning to create disk images with FTK Imager, verify copies using hashes and examine file systems in Autopsy.</dd>
+<dt>Web security testing and bug bounty</dt><dd>I practise vulnerability assessment and penetration testing (VAPT) in a local web lab using the OWASP Web Security Testing Guide. I’m learning how to work within the scope of a bug bounty programme.</dd>
+<dt>Purple teaming</dt><dd>My goal is to connect security testing with detection by learning which events a defender can see during a test.</dd>
+</dl></div></div>
+</section>
+<section id="education" class="wrap block">
+<h2>Education</h2>
+<div class="job"><div><h3>Bachelor of Engineering</h3><div class="date">2022 – 2026</div></div><div><h4>Computer Science and Engineering (Cyber Security)</h4><p>Prince Dr. K. Vasudevan College of Engineering and Technology</p><p>CGPA 8.0 / 10</p></div></div>
+<div class="job"><h3>Activities</h3><p>I led a workshop for engineering students on offensive and defensive security fundamentals. I was also shortlisted for a cybersecurity hackathon.</p></div>
+</section>
+<section class="wrap block" id="credentials">
+<h2>Certificates and courses</h2>
+<div class="training">
+<div><h3>Certificates</h3>
+<ul>
+<li><i data-icon="shield"></i><div><strong>Google Cybersecurity Professional Certificate</strong><span>Google · Coursera</span></div></li>
+<li><i data-icon="cloud"></i><div><strong>Google Cloud Professional Certificate</strong><span>Google Cloud · Coursera</span></div></li>
+<li><i data-icon="academy"></i><div><strong>Cybersecurity Internship Certificate of Completion</strong><span>IIT Madras · CyStar · Open Malware Research</span></div></li>
+</ul></div>
+<div><h3>Courses and training</h3>
+<ul>
+<li><i data-icon="network"></i><div><strong>Cybersecurity and networking</strong><span>IBM · Coursera</span></div></li>
+<li><i data-icon="router"></i><div><strong>Introduction to Cybersecurity · Networking</strong><span>Cisco Networking Academy</span></div></li>
+<li><i data-icon="search"></i><div><strong>Cyber Forensics</strong><span>Kriyavan</span></div></li>
+<li><i data-icon="scale"></i><div><strong>Cyber Law</strong><span>FCRF</span></div></li>
+<li><i data-icon="code"></i><div><strong>Web Development and Ethical Hacking</strong><span>Internshala</span></div></li>
+</ul></div>
+</div>
+</section>
+<section class="wrap block" id="contact">
+<h2>Get in touch</h2>
+<div class="contactrow"><a class="email" href="mailto:ranganathan.vs.2005@gmail.com">ranganathan.vs.2005@gmail.com</a>
+<button class="btn" id="copy"><i data-icon="copy"></i><span aria-live="polite">Copy email</span></button>
+<a class="btn" href="https://www.linkedin.com/in/ranganathan-vs-34639b300/" target="_blank" rel="noopener noreferrer"><i data-icon="linkedin"></i>LinkedIn</a></div>
+</section>
+</main>
+<footer class="wrap">© 2026 Ranganathan V S<a href="#overview">Back to top</a></footer>
+<dialog id="omr" aria-labelledby="omrtitle">
+<div class="sheet">
+<button class="close" aria-label="Close case study" autofocus><i data-icon="close"></i></button>
+<div class="meta">IIT Madras · CyStar · 2025</div><h2 id="omrtitle">Open Malware Research</h2>
+<p>During a malware run, one tool might record a new process while another captures a network connection. My part of this research project was to make those observations easier to search and compare.</p>
+<h3>How I worked with the data</h3>
+<ol><li><strong>Collect.</strong> I used Process Monitor to examine process and file activity, RegShot to compare registry changes and Wireshark to inspect network traffic.</li><li><strong>Organise.</strong> I processed data with Python, configured Logstash pipelines and set up Elasticsearch indices for the records.</li><li><strong>Review.</strong> I built Kibana dashboards to help the team explore events during each run.</li></ol>
+<h3>What I delivered</h3><p>A log processing pipeline, searchable event records and dashboards for the collaborative research project. My contribution focused on monitoring and analysis.</p>
+</div></dialog>
+<dialog id="dass" aria-labelledby="dasstitle">
+<div class="sheet">
+<button class="close" aria-label="Close case study" autofocus><i data-icon="close"></i></button>
+<div class="meta">Final-year project · 2026</div><h2 id="dasstitle">Dynamic Attack Surface Shifter</h2>
+<p>What happens when a service moves after someone has mapped it? For my final-year project, I explored that question by changing the addresses of test services and recording requests to decoys.</p>
+<h3>What I built</h3>
+<ol><li><strong>Rotation.</strong> I wrote Python and Flask logic to change the ports and API endpoints exposed by the prototype.</li><li><strong>Detection and decoys.</strong> I added checks for signs of reconnaissance and set up decoy services to record unexpected interactions.</li><li><strong>Monitoring.</strong> I logged the events in SQLite and built a dashboard to review them alongside changes in the exposed services.</li></ol>
+<h3>What the prototype showed</h3><p>The dashboard made it possible to follow changes to the available services and inspect suspicious requests. Testing took place in an academic environment. Production effectiveness remains unmeasured.</p>
+<a class="btn primary" href="https://github.com/RangaVS/Dass" target="_blank" rel="noopener noreferrer"><i data-icon="github"></i>View source on GitHub</a></div></dialog>
+</body></html>
